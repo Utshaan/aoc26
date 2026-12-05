@@ -1,6 +1,7 @@
 use std::fs;
 
 pub mod day01;
+pub mod day02;
 
 pub static mut WIDTH: u16 = 0;
 
@@ -15,6 +16,7 @@ pub fn solve_day(day: u8) {
             match get_input(&format!("DAY 0{}", ones)) {
                 Ok(input) => match ones {
                     1 => Some(day01::solve(input)),
+                    2 => Some(day02::solve(input)),
                     _ => None,
                 },
                 Err(_) => None,
@@ -65,4 +67,3 @@ fn get_example_input(day_str: &str) -> String {
     ))
     .expect("Issue in reading input.txt. Make sure the file exists and the permissions are right")
 }
-
